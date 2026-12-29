@@ -1,0 +1,47 @@
+
+name: "Sahmati DPDP check"
+description: "Check a privacy notice against India's DPDP Act and Rules. Fails on legal-duty gaps, quotes the evidence. Not legal advice."
+author: "Swarit Sharma"
+branding: { icon: "shield", color: "orange" }
+inputs:
+  notice:
+    description: "Path to your privacy notice (Markdown or text) in the repo"
+    required: false
+    default: ""
+  url:
+    description: "Or a public URL of your privacy notice (used when notice is empty)"
+    required: false
+    default: ""
+  signup-html:
+    description: "Optional path to saved sign-up page HTML, for pre-ticked boxes and early trackers"
+    required: false
+    default: ""
+  sector:
+    description: "Optional rule pack: d2c, edtech or app"
+    required: false
+    default: ""
+  fail-on:
+    description: "duty (fail on legal-duty gaps) or none (report only)"
+    required: false
+    default: "duty"
+runs:
+  using: "composite"
+  steps:
+    - uses: actions/setup-python@v5
+      with: { python-version: "3.12" }
+    - shell: bash
+      run: python -m pip install --quiet pydantic pyyaml
+    - shell: bash
+      env:
+        PYTHONPATH: ${{ github.action_path }}
+        IN_NOTICE: ${{ inputs.notice }}
+        IN_URL: ${{ inputs.url }}
+        IN_HTML: ${{ inputs.signup-html }}
+        IN_SECTOR: ${{ inputs.sector }}
+        IN_FAIL: ${{ inputs.fail-on }}
+      run: |
+        args=(check --github --fail-on "$IN_FAIL")
+        if [ -n "$IN_NOTICE" ]; then args+=(--text "$IN_NOTICE"); elif [ -n "$IN_URL" ]; then args+=(--url "$IN_URL"); else echo "::error::Set notice or url"; exit 1; fi
+        if [ -n "$IN_HTML" ]; then args+=(--html "$IN_HTML"); fi
+        if [ -n "$IN_SECTOR" ]; then args+=(--sector "$IN_SECTOR"); fi
+        python -m sahmati "${args[@]}"

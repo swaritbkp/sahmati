@@ -1,0 +1,6 @@
+client,url,under_18,sector
+QuickKart,eval/seeds/N01_quickkart.md,no,d2c
+PadhaiPal,eval/seeds/N02_padhaipal.md,yes,edtech
+ChaiCraft,eval/seeds/N03_chaicraft.md,no,d2c
+FitNest,eval/seeds/N06_fitnest.md,not_sure,app
+KiranaDost,eval/seeds/N08_kiranadost.md,no,d2c

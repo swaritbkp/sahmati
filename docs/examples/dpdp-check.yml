@@ -1,0 +1,17 @@
+# Copy to .github/workflows/dpdp-check.yml in your own repo.
+# Fails a pull request or a release when your privacy notice misses a DPDP legal duty.
+name: DPDP notice check
+on:
+  pull_request:
+    paths: ["docs/privacy-notice.md"]
+  release:
+    types: [published]
+jobs:
+  sahmati:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: swaritbkp/sahmati@main
+        with:
+          notice: docs/privacy-notice.md
+          fail-on: duty

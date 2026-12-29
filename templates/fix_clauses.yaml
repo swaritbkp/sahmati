@@ -1,0 +1,30 @@
+# Ready-to-paste fix clauses, one per rule. Shaped on an Irys-drafted DPDP model notice (fictional QuickKart, 23 Dec 2026).
+# {brand}, {email}, {days}, {settings_path} are filled from the user's input or left as [placeholders]. Not legal advice.
+N01_N02: |
+  Your data and how we use it (Act ss4-8; Rules 3, 6, 8)
+  | Data | Purpose | Basis | Deleted when |
+  | Name, phone, email | Process your order and send updates | s7(a): you gave it for this order | Order and any return complete |
+  | Delivery address | Deliver through our courier | s7(a) | Same as above |
+  | Email for offers | Send {brand} offers | Your consent (optional) | You withdraw, or offers end |
+  | Device ID | App analytics | Your consent (optional) | You withdraw, or 12 months |
+N03: |
+  This is {brand}'s privacy and consent notice. You can read it on its own at [link], and we show a short version when you sign up.
+N04_F01_F02: |
+  Choices at sign-up: [ ] Send me offers by email   [ ] Use my device ID for app analytics
+  Both are optional and start unticked. You can buy without either.
+N05: |
+  Change your mind any time in {settings_path} > Privacy choices. Switching a choice off is as quick as switching it on, and we stop that use within a reasonable time.
+N06_N07: |
+  Your rights (Act ss11-14; Rule 14). Ask us for a summary of your data and who we shared it with; to correct, complete, update or erase it; or to nominate someone to act for you if you die or can't act. Use {settings_path} > Privacy or write to {email}. We may ask you to confirm who you are.
+N08_N09_N10: |
+  Questions and complaints (Act ss8(9), 13; Rules 9, 14). Privacy contact: [name/role], {email}. We reply within {days} days of receiving your complaint. If you're not satisfied after using this process, you can complain to the Data Protection Board of India.
+N11_N12: |
+  {brand} is for adults (18+). [If you serve under-18s: we verify a parent or guardian as an adult before creating a child account, and we don't track, profile or show targeted ads to children.]
+N13: |
+  We delete each type of data at the time shown in the table above, unless a law requires us to keep it longer.
+N14: |
+  If a breach affects your data, we'll tell you without delay what happened, what it may mean for you, what we're doing, and what you can do.
+N15: |
+  Read this notice and make your choices in English or हिन्दी in {settings_path} > Language, or in any other Eighth Schedule language at [link].
+P01: |
+  (Email to existing users) We've updated how we explain and ask for your data choices under India's DPDP Act. Here's our new notice: [link]. Your choices are in {settings_path} > Privacy.

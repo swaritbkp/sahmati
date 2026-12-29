@@ -1,0 +1,20 @@
+# Proves the reusable action works: a weak synthetic notice must fail, report-only mode must pass.
+name: Action self-test
+on: [push, pull_request]
+jobs:
+  weak-notice-fails:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: run
+        uses: ./
+        continue-on-error: true
+        with: { notice: eval/seeds/N01_quickkart.md, fail-on: duty }
+      - name: Expect failure on duty gaps
+        run: test "${{ steps.run.outcome }}" = "failure"
+  report-only-passes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with: { notice: eval/seeds/N02_padhaipal.md, fail-on: none, sector: edtech }

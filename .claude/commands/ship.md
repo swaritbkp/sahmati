@@ -1,0 +1,1 @@
+Pre-release check: README rules table regenerated, eval numbers in README, LICENSE present, demo inputs run, Dockerfile builds, no secrets (`git grep -i key`), no fetched third-party pages committed. Print the checklist with pass/fail. Do NOT push, publish or deploy; tell the human what is ready.

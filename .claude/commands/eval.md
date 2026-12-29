@@ -1,0 +1,1 @@
+Run `make eval`. Compare with the last eval/REPORT.md. If any rule's agreement fell, or any rule is below 80%, list causes (reader phrases, question wording, label error) and fix the top one, then re-run. Never edit labels to raise the score unless the label is provably wrong against the notice text; log such edits in eval/LABEL_CHANGES.md.

@@ -1,0 +1,80 @@
+# Keyword reader patterns (v1.0.0). Offline, deterministic. Each pattern is a
+# case-insensitive regex run on one sentence at a time; a match returns that
+# sentence as a QUOTE. The reader never decides a verdict: sahmati/verdict.py does.
+# Patterns are kept compatible with JavaScript regex so the same file can run in
+# a browser (used for the 40-site held-out check).
+version: 1.1.0
+# v1.1.0: three fixes found on the 17-site held-out check (DPDP name with '(DPDP)', breach direction, in-product withdrawal words).
+patterns:
+  N01:  # data items listed
+    - '\b(name|e-?mail|phone|mobile( number)?|address|date of birth|location|payment( details)?|card|upi|device id|ip address|photo|gender|age|pan|aadhaa?r|bank account|passport( number)?|advertising id|gameplay|health|biometric|contacts|cookies)\b'
+  N02:  # item -> purpose link
+    - '\b(name|e-?mail|phone|mobile|address|location|device id|payment|card|upi)\b[^.]{0,80}\b(to|for|so that|in order to)\b[^.]{0,60}\b(deliver|send|verify|process|log ?in|otp|refund|confirm|count|show|ship|contact|authenticat|recommend|offers?|make|book|issue|take|check|personali[sz]e|improve|provide|calculate|track|bill|pay)'
+  N03:  # standalone notice
+    - '^\s*#?\s*[a-z0-9 &]*\b(privacy (policy|notice)|consent notice|data protection notice)\b'
+  N04:  # deemed consent (presence is a GAP)
+    - '\bby (using|accessing|visiting|continuing to use|browsing|registering|downloading|installing|signing up)\b[^.]{0,150}\b(agree|consent|accept|deemed)'
+    - '\bdeemed to (have )?(consent|agree|accept)'
+    - '\b(use|usage) of (the|our) (app|site|website|platform|services?) (constitutes|signifies|means) (your )?(consent|acceptance|agreement)'
+  N05:  # withdrawal route; verdict needs an in-product route
+    - '\b(withdraw|revoke)\w*\b[^.]{0,200}'
+    - '\b(manage consent|privacy choices|consent settings|toggle|opt[- ]out)\b'
+  N06:
+    - '\brights?\b[^.]{0,200}\b(summary|access|correct\w*|eras\w*|delet\w*)\b'
+    - '\b(access|summary|copy)\b[^.]{0,80}\b(data|information)\b'
+    - '\b(correct|update|complete|rectif)\w*\b[^.]{0,80}\b(data|information)\b'
+    - '\b(eras|delet)\w*\b[^.]{0,80}\b(data|information|account)\b'
+  N07:
+    - '\bnominat\w*'
+  N08:
+    - '\bdata protection board\b'
+  N09:
+    - '\b(grievance officer|data protection officer|dpo|privacy officer|contact person|privacy contact)\b'
+    - '\b[\w.+-]+@[\w-]+\.[\w.]+\b'
+  N10:
+    - '\b(reply|replies|respond|responds|resolve|resolves|acknowledge)\b[^.]{0,40}\bwithin\b[^.]{0,20}\b(\d{1,3}|one|two|three|fifteen|thirty|ninety)\s*(working\s*)?(days?|hours|weeks?|months?)\b'
+    - '\b(grievance|complaint)s?\b[^.]{0,200}\b\d{1,3}\s*(working\s*)?(days|hours)\b'
+    - '\b\d{1,3}\s*(working\s*)?(days|hours)\b[^.]{0,120}\b(grievance|complaint)'
+  N11:
+    - '\b(verif\w*)\b[^.]{0,120}\b(parent|guardian)'
+    - '\b(parent|guardian)\w*\b[^.]{0,120}\b(verif\w*|digilocker|token)'
+  N12:
+    - '\b(no|not|never|do not)\b[^.]{0,80}\b(track|behaviou?ral monitoring|targeted (ads|advertising)|profil)\w*[^.]{0,80}\b(child|minor|under 18|under-18|below 18)'
+    - '\b(child|minor|under 18|under-18)\w*[^.]{0,80}\b(no|not|never)\b[^.]{0,60}\b(track|targeted|profil)'
+  N13:
+    - '\b(kept|stored|held|retained)\b[^.]{0,60}\b(\d+\s*(days|months|years)|until)\b'
+    - '\b(delete|erase|remove)\w*\b[^.]{0,120}\b(when|once|after|within|no longer)\b'
+    - '\bretain\w*\b[^.]{0,120}\b(until|no longer than|\d+\s*(days|months|years?)|when|once|after)\b'
+  N14:
+    - '\b(we|us|our)\b[^.]{0,60}\b(notify|inform|tell|intimate)\w*\b[^.]{0,60}\b(you|users?|affected|data principals?)\b[^.]{0,120}\bbreach'
+    - '\bbreach\w*\b[^.]{0,160}\b(we|us)\b[^.]{0,40}\b(notify|inform|tell|intimat)\w*\b[^.]{0,40}\b(you|users?|affected|data principals?)'
+  N15:
+    - '\b(hindi|marathi|tamil|telugu|bengali|kannada|malayalam|gujarati|punjabi|odia|urdu|eighth schedule|regional languages?|indian languages?|language of your choice)\b'
+    - '[\u0900-\u0D7F]{2,}'
+  S01:
+    - '\bdigital personal data protection\s*(\(dpdp\)\s*)?act\b|\bdpdpa?\b'
+  S02:
+    - '\bsensitive personal data or information\b|\bspdi\b|\bsection 43a\b|\breasonable security practices and procedures\b'
+    - '\bgdpr\b|\bgeneral data protection regulation\b'
+  S03:
+    - '\[(company|brand|insert|name|date)[^\]]*\]|\blorem ipsum\b|\bxxx+\b'
+  S04:
+    - '\b(last (updated|modified|revised)|effective (date|from))\b[^.]{0,40}\b(20\d\d)\b'
+  S05:
+    - '\bconsent manager'
+  # Edtech pack
+  E01:
+    - '\b(age|date of birth)\b[^.]{0,80}\b(18|eighteen)|\b18 years\b|\bover 18\b|\b18\+'
+  E02:
+    - '\b(verif\w*)\b[^.]{0,120}\b(parent|guardian)'
+    - '\b(parent|guardian)\w*\b[^.]{0,120}\b(verif\w*|digilocker|token)'
+  E03:
+    - '\b(no|not|never|do not)\b[^.]{0,80}\b(track|targeted (ads|advertising)|profil)\w*[^.]{0,80}\b(child|minor|under 18|under-18|student)'
+  E05:
+    - '\b(parent|guardian)\w*\b[^.]{0,160}\b(withdraw|revoke)'
+    - '\b(withdraw|revoke)\w*\b[^.]{0,160}\b(parent|guardian)'
+  # D2C pack
+  D01:
+    - '\b(courier|logistics|payment gateway|payment partner|shopify|analytics|marketing partner|service providers?)\b'
+  D04:
+    - '\b(payment gateway|payment partner)\b[^.]{0,160}\b(card|upi|payment)\b'

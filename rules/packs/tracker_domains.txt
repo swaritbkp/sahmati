@@ -1,0 +1,20 @@
+# Starter list of ad, retargeting and session-replay hosts for runtime checks (E04, D03).
+# Match on registrable domain. Extend by PR; keep it to well-known hosts.
+connect.facebook.net
+facebook.com/tr
+googleadservices.com
+googletagmanager.com
+doubleclick.net
+google-analytics.com
+analytics.tiktok.com
+snap.licdn.com
+ads.linkedin.com
+bat.bing.com
+static.hotjar.com
+clarity.ms
+cdn.mouseflow.com
+fullstory.com
+appsflyer.com
+branch.io
+moengage.com
+clevertap-prod.com

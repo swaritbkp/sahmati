@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sahmati: free DPDP readiness check (not legal advice)</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;margin:0;color:#14213D;background:#fff}
+header{border-top:6px solid #E76F00;padding:18px 24px 6px}h1{margin:0;font-size:24px}p.sub{margin:4px 0 0;color:#5B6170}
+main{padding:8px 24px 40px;max-width:1040px}textarea{width:100%;height:170px;font:14px/1.4 system-ui;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+input[type=text]{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box;margin:3px 0 8px}
+button{background:#14213D;color:#fff;border:0;padding:9px 16px;border-radius:6px;font-size:14px;cursor:pointer;margin:6px 6px 0 0}
+button.alt{background:#fff;color:#14213D;border:1px solid #14213D}
+nav{display:flex;gap:4px;flex-wrap:wrap;margin:12px 0}nav button{background:#F3F1EC;color:#14213D;margin:0}nav button.on{background:#14213D;color:#fff}
+.tab{display:none}.tab.on{display:block}
+.scores{display:flex;gap:28px;margin:16px 0}.score b{font-size:30px;display:block}.warn{background:#F3F1EC;padding:10px 12px;border-radius:6px;font-size:13px;color:#5B6170;margin:8px 0}
+table{border-collapse:collapse;width:100%;font-size:13.5px;margin-top:10px}th{background:#14213D;color:#fff;text-align:left;padding:6px}td{padding:6px;border-bottom:1px solid #e5e2da;vertical-align:top}
+.pass{color:#2A9D8F;font-weight:600}.gap{color:#C1272D;font-weight:600}.unclear{color:#B7791F;font-weight:600}q{font-style:italic;color:#5B6170}
+.bar{background:#F3F1EC;border-radius:4px;height:18px;position:relative}.bar i{display:block;height:18px;border-radius:4px;background:#C1272D}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+iframe{width:100%;height:520px;border:1px solid #e5e2da;border-radius:8px}
+</style></head><body>
+<header><h1>Sahmati · सहमति</h1><p class="sub">Free DPDP readiness check for Indian startups. Runs in your browser; nothing you paste is uploaded.</p></header>
+<main>
+<div class="warn"><b>Not legal advice.</b> Sahmati checks what your notice and sign-up screen say, not whether your business complies. India's SPDI Rules 2011 apply today; most DPDP duties apply from 13 May 2027.</div>
+<nav><button data-t="notice" class="on">1. Check my notice</button><button data-t="signup">2. Check my sign-up page</button><button data-t="kit">3. Get a consent kit</button><button data-t="state">State of DPDP: 81 notices</button></nav>
+
+<section id="notice" class="tab on">
+<p><textarea id="t" placeholder="Paste the full text of your privacy notice here"></textarea><br>
+<button id="go">Check my notice</button><button id="toirys" class="alt">Copy for a deep review in Irys</button></p>
+<div id="out"></div></section>
+
+<section id="signup" class="tab">
+<p>Open your sign-up page, choose <b>View page source</b>, copy everything and paste it here. Sahmati looks for ad and analytics tags that load before the user chooses anything, and for boxes that come pre-ticked.</p>
+<textarea id="h" placeholder="Paste your sign-up page's HTML source"></textarea><br><button id="goh">Check my sign-up page</button>
+<div id="outh"></div></section>
+
+<section id="kit" class="tab"><div class="grid"><div>
+<p>Make a drop-in privacy choices panel: one switch per use, a withdraw button, a nominee form, and a consent record your developers can keep.</p>
+<label>Business name<input type="text" id="kc" value="QuickKart"></label>
+<label>Privacy contact email<input type="text" id="ke" value="privacy@quickkart.example"></label>
+<label>Uses of data, comma separated (end with * if the service needs it)<input type="text" id="kp" value="Order and delivery updates*, Offers on WhatsApp, Personalised recommendations"></label>
+<button id="gok">Build my panel</button><button id="copyk" class="alt">Copy the code</button>
+<p class="warn">Covers one choice per use (s6(1)), withdraw as easily as you agreed (s6(4)), consent records (s6(10)) and nomination (s14). Not legal advice. Review the wording with your lawyer before production use.</p>
+</div><div><iframe id="kf" title="Panel preview"></iframe></div></div></section>
+
+<section id="state" class="tab"><div id="st"></div></section>
+
+<p class="warn">Open source (MIT). Every rule cites the DPDP Act 2023 or DPDP Rules 2025. The reader only quotes your text; plain code decides pass or gap. On our open benchmark Sahmati answers 127 of 130 questions like a human reviewer; for contracts and practice, take the hand-off to Irys.</p>
+</main>
+<script>
+const D=/*DATA*/;
+/*APP*/
+</script></body></html>

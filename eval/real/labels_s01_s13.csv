@@ -1,0 +1,14 @@
+id,sector,names_dpdp,law_cited,deemed_consent,inapp_withdrawal,nomination,erasure,board_complaint,grievance_timeline,parental_consent_method,retention_period,breach_notice,indian_language,dated_post_aug2023,template_artefacts
+S01,edtech,N,none,Y,N,N,N,N,N,N,N,Partial,N,Y,N
+S02,edtech,N,none,Y,N,N,N,N,N,N,N,N,N,N,N
+S03,edtech,N,IT Act/SPDI,Y,N,N,Y,N,N,N,N,N,N,N,N
+S04,fitness,N,IT Act/SPDI,Y,N,N,Y,N,Y,N,N,N,N,N,Y
+S05,D2C,N,IT Act,Y,N,N,Y,N,N,N,N,N,N,Y,Y
+S06,D2C,N,none,Y,N,N,Y,N,N,N,N,N,N,N,N
+S07,D2C,N,none,N,N,N,Y,N,N,N,N,N,N,N,Y
+S08,D2C,Y,DPDP,Y,Partial,N,Y,Y,Partial,N,Y,Y,N,Y,N
+S09,cashback,N,IT Act,Y,N,N,Y,N,N,N,N,N,N,N,N
+S10,jobs,N,IT Act/SPDI,Y,Y,N,Y,N,N,N,N,Y,N,N,N
+S11,fitness,N,IT Act/SPDI,Y,N,N,Y,N,Partial,N,N,Partial,N,N,N
+S12,content,N,none,Y,Partial,N,Y,N,N,N,Partial,N,Partial,Y,N
+S13,fintech,N,IT Act/SPDI,Y,N,N,Y,N,Y,N,N,N,N,Y,N

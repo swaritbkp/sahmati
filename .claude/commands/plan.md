@@ -1,0 +1,1 @@
+Write plans/$ARGUMENTS.md for the next milestone from CLAUDE.md: goal, files to touch, tests, risks. Then score it 0-10 with docs/SDLC_LOOP.md rubric, list what keeps it below 10, improve, re-score. Repeat until 10/10 (max 3 rounds). Save all scores in the file. Do not write code.

@@ -1,0 +1,47 @@
+
+[project]
+name = "sahmati"
+version = "1.5.0"
+description = "DPDP readiness checker for Indian apps (not legal advice)"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = ["pydantic>=2", "pyyaml"]
+
+[project.optional-dependencies]
+dev = ["pytest", "pytest-cov", "ruff", "mypy"]
+
+[project.scripts]
+sahmati = "sahmati.cli:app"
+
+[tool.setuptools]
+packages = ["sahmati", "sahmati.readers", "sahmati._rules", "sahmati._rules.packs", "sahmati._templates",
+            "sahmati._templates.kit", "sahmati._templates.founder_toolkit", "sahmati._schema", "sahmati._seeds"]
+
+[tool.setuptools.package-dir]
+"sahmati._rules" = "rules"
+"sahmati._rules.packs" = "rules/packs"
+"sahmati._templates" = "templates"
+"sahmati._templates.kit" = "templates/kit"
+"sahmati._templates.founder_toolkit" = "templates/founder_toolkit"
+"sahmati._schema" = "schema"
+"sahmati._seeds" = "eval/seeds"
+
+[tool.setuptools.package-data]
+"sahmati._rules" = ["*.yaml"]
+"sahmati._rules.packs" = ["*.yaml", "*.txt"]
+"sahmati._templates" = ["*.yaml"]
+"sahmati._templates.kit" = ["*.html"]
+"sahmati._templates.founder_toolkit" = ["*.md"]
+"sahmati._schema" = ["*.json"]
+"sahmati._seeds" = ["*.md", "*.csv"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+  "network: fetches the web; skipped in CI",
+  "integration: needs Node and an installed @iqidis/blackboard-mcp; skipped unless SAHMATI_BB_TEST_PKG is set",
+]

@@ -1,0 +1,65 @@
+# Sector pack: edtech and any app used by under-18s (v1.0.0, 2026-12-23)
+# Switched on when the user answers "used by under-18s: yes / not sure".
+# Same schema as rules/dpdp_rules_v1.yaml. Checks visible text and, for kind: runtime,
+# what the page loads before any consent action (M4 stretch, see docs/PRD.md).
+# Sources: DPDP Act 2023 s2(f), s9; DPDP Rules 2025 Rules 10, 12, Fourth Schedule
+# (step wording drafted with Irys, Workbench Thorough, 23 Dec 2026).
+version: 1.0.0
+applies_when: under_18_users in [yes, not_sure]
+rules:
+- id: E01
+  title: Age is asked before any account starts
+  kind: form
+  cite: [Act s2(f), Act s9(1), Rule 10]
+  applies_from: 2027-05-13
+  severity: high
+  tier: duty
+  reader_question: Quote any sign-up text or field that asks the user's age or date of birth, or says the service is for 18+.
+  pass_when: an age question or an 18+ statement is quoted
+  fix: Add an age screen first. Route anyone under 18 to a parent or lawful guardian before the account starts.
+  effort: settings
+- id: E02
+  title: Notice explains how a parent is verified
+  kind: notice
+  cite: [Act s9(1), Rule 10(1)-(2)]
+  applies_from: 2027-05-13
+  severity: high
+  tier: duty
+  reader_question: Quote sentences that explain how the parent or guardian's identity and age (18+) are checked, e.g. details already held, voluntarily supplied details, or a token from an authorised issuer such as DigiLocker.
+  pass_when: a verification method is quoted
+  fix: Describe the parent check in one paragraph and follow the 5-step flow in templates/founder_toolkit/H_parent_flow.md.
+  effort: process
+- id: E03
+  title: Notice says children are not tracked or shown targeted ads
+  kind: notice
+  cite: [Act s9(3), Rule 12, Fourth Schedule]
+  applies_from: 2027-05-13
+  severity: high
+  tier: duty
+  reader_question: Quote sentences that say the service does not track, behaviourally monitor or show targeted ads to children.
+  pass_when: a statement covering tracking or targeted ads for children is quoted
+  fix: Add "We do not track, profile or show targeted ads to users under 18." and make it true (see E04).
+  effort: settings
+- id: E04
+  title: No ad or tracking scripts load for a child before any choice
+  kind: runtime
+  cite: [Act s9(3)]
+  applies_from: 2027-05-13
+  severity: high
+  tier: duty
+  check: page load (no clicks) makes no request to a domain in rules/packs/tracker_domains.txt
+  pass_when: zero tracker requests before any consent action
+  fix: Gate ad pixels, retargeting, session replay, fingerprinting and location SDKs off for under-18 accounts.
+  effort: settings
+  note: A request on page load is evidence, not proof of tracking a child; report as "unclear" unless the page is the child sign-up or child home screen.
+- id: E05
+  title: Parent can withdraw consent easily
+  kind: notice
+  cite: [Act s6(4), Act s9]
+  applies_from: 2027-05-13
+  severity: medium
+  tier: duty
+  reader_question: Quote sentences that tell a parent how to withdraw consent for their child's data.
+  pass_when: a parent withdrawal route is quoted
+  fix: Give parents a Settings switch or a one-click link to withdraw, and stop consent-based use within a reasonable time.
+  effort: settings

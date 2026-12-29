@@ -1,0 +1,9 @@
+<!-- Drafted with Irys (iqidis.ai Workbench, Thorough mode), 23 Dec 2026, for the fictional store QuickKart. Citations in brackets are to the DPDP Act 2023 and DPDP Rules 2025. Replace placeholders and check with a lawyer before use. Not legal advice. -->
+
+## H. Edtech variant for under-18s (Rule 10, s9(3))
+1. Age screen; route under-18s to parent/lawful guardian; child account and optional collection off; process only what age confirmation/verification needs. [2(f), 9(1); Rule 10; Rule 12 + Fourth Schedule Part B item 6]
+2. Adult identifies as parent or lawful guardian on a dedicated screen; confirm role, check evidence of authority where needed. [9(1) Expl.; Rule 10(1)]
+3. Verify adult is 18+ and identifiable: reliable details already held, reliable details voluntarily supplied, or a mapped token from an authorised issuer (DigiLocker is one option). Pause if check fails. [Rule 10(1)-(2)]
+4. Standalone notice naming child data and purpose for each use; verified adult takes affirmative action; record verification outcome, notice version, purposes, consent before activating. [5, 6(1), 6(10), 9(1); Rules 3, 10]
+5. Simple withdrawal; stop consent-based use incl. processors within reasonable time; keep prohibited tracking and ads off even after parental consent. [6(4)-(6), 9(2)-(3)]
+Switch off for child accounts: ad pixels/SDKs that track children, advertising-ID collection for profiling, cross-app/cross-site tracking, fingerprinting, session replay, individual behavioural analytics, location tracking, retargeting, ads targeted at children. Review first-party features and third-party integrations. Rule 12 has narrow exceptions (e.g. specified educational or safety monitoring by qualifying educational institutions); apply only where entity, purpose, conditions fit. [9(2)-(5); Rule 12, Fourth Schedule]

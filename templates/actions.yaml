@@ -1,0 +1,134 @@
+# Gap-to-action map (v1.2.0, 2026-12-23)
+# For every rule id, what each of the three users does about a gap.
+#   founder: one plain step a founder with no lawyer can take (minutes, not weeks)
+#   pm:      an acceptance criterion a PM can paste into a ticket (Given/When/Then)
+#   agency:  the line a CA/CS firm or agency puts in a client report
+#   paste:   which ready-to-paste text in templates/founder_toolkit/ helps (A-H), if any
+# Sahmati joins a gap with this map to build the founder to-do list, the Jira CSV
+# export and the client report. Wording is guidance, not legal advice.
+version: 1.2.0
+actions:
+  N01:
+    founder: Replace the "we may collect information such as" paragraph with a table that lists each data item.
+    pm: Given the privacy notice page, when a user opens it, then a table lists every data item the app collects.
+    agency: Notice does not list personal data item by item (Rule 3; s5(1)(i)).
+    paste: A
+  N02:
+    founder: Next to each data item, write the one purpose you use it for. Delete "and other business purposes".
+    pm: Given the data table, then every row has a specific purpose and no row says "business purposes" or "improve services" alone.
+    agency: Purposes are generic and not tied to each data item (Rule 3; s5(1)(i)).
+    paste: A
+  N03:
+    founder: Publish the privacy notice as its own page and link it at sign-up; do not keep it inside Terms of Use.
+    pm: Given sign-up, then a link opens a standalone notice page that makes sense without the Terms.
+    agency: Notice is not presented independently of other information (Rule 3(a)).
+    paste: A
+  N04:
+    founder: Remove "by using our app/site you agree". Add unticked boxes for each optional use (offers, analytics).
+    pm: Given sign-up, when the user creates an account without ticking anything, then no optional processing starts and the order still completes.
+    agency: Consent relies on continued use, not a clear affirmative action (s6(1)).
+    paste: B
+  N05:
+    founder: Add Settings > Privacy Choices with an on/off switch for each optional use.
+    pm: Given a logged-in user, when they switch an optional use off in at most 2 taps, then processing stops and processors are told within a reasonable time.
+    agency: No in-product way to withdraw consent as easily as it was given (s6(4); Rule 3(c)(i)).
+    paste: C
+  N06:
+    founder: Add a "Privacy Requests" link and one paragraph on access, correction and erasure.
+    pm: Given Settings, then a Privacy Requests form accepts summary, correction and erasure requests and logs a reference number.
+    agency: Rights to access, correct, complete, update and erase are not explained (s11-12; Rule 14).
+    paste: G
+  N07:
+    founder: Add one sentence and a form field to nominate someone.
+    pm: Given Settings, then a Nomination screen stores nominee name and contact, editable any time.
+    agency: Right to nominate is not mentioned (s14; Rule 14(4)).
+    paste: C
+  N08:
+    founder: Add "After using our grievance process, you can complain to the Data Protection Board of India."
+    pm: Given the notice, then it links to the Board's filing route after the grievance step.
+    agency: Notice does not tell users how to complain to the Board (s5(1)(iii); Rule 3).
+    paste: A
+  N09:
+    founder: Name one person or role and an email that answers privacy questions; put it in the notice and sign-up.
+    pm: Given the notice and sign-up screen, then both show the privacy contact's name or role and email.
+    agency: No named contact for privacy questions (s8(9); Rule 9).
+    paste: B
+  N10:
+    founder: Publish a grievance reply period (30 days is a safe choice; the cap is 90).
+    pm: Given a grievance, then the system shows the published reply period and flags tickets older than it.
+    agency: Grievance reply period not published (Rule 14(3); maximum 90 days).
+    paste: C
+  N11:
+    founder: If under-18s can sign up, add an age screen and a parent check before the account starts.
+    pm: Given a user under 18, when they try to register, then the account stays inactive until a verified parent consents (Rule 10 flow, toolkit H steps 1-4).
+    agency: No verifiable parental consent for under-18 users (s9(1); Rule 10).
+    paste: H
+  N12:
+    founder: Switch off ad pixels, retargeting and behavioural analytics for under-18 accounts.
+    pm: Given an under-18 account, then no ad, retargeting, fingerprinting, session-replay or location SDK fires (toolkit H list).
+    agency: Tracking or targeted ads may reach children (s9(3); Rule 12 exceptions narrow).
+    paste: H
+  N13:
+    founder: Write when each data item is deleted (for example "when the order and any refund are complete").
+    pm: Given an account closure or purpose end, then a deletion job runs and keeps only what the 1-year log rule needs.
+    agency: No erasure trigger once the purpose ends (s8(7); Rule 8; Seventh Schedule).
+    paste: A
+  N14:
+    founder: Add one paragraph promising to tell users about a breach; keep the toolkit E email ready.
+    pm: Given a confirmed breach, then templated user notices and the Board reports (toolkit E, F) can go out the same day.
+    agency: Breach notification to users not described (s8(6); Rule 7).
+    paste: E
+  N15:
+    founder: Offer the notice and consent choices in Hindi or your customers' language (start with sign-up lines).
+    pm: Given the language selector, then notice and consent boxes appear in the chosen Eighth Schedule language.
+    agency: No Indian-language option for notice and consent (s5(3), s6(3); reading debated).
+    paste: B
+  F01:
+    founder: In your store or app settings, untick any marketing or consent box that starts ticked.
+    pm: Given the sign-up form, then every consent checkbox renders unchecked by default.
+    agency: Sign-up shows a pre-ticked consent box (s6(1)).
+    paste: B
+  F02:
+    founder: Split one "I agree to login and offers" box into separate boxes; login needs no consent box.
+    pm: Given sign-up, then login, marketing and third-party sharing are separate choices; declining marketing still lets the user log in.
+    agency: Consent is bundled across purposes (s6(1) specific, unconditional).
+    paste: B
+  F03:
+    founder: Put "Read our Privacy Notice" right above the sign-up button.
+    pm: Given the sign-up form, then a notice link is visible without scrolling, before submit.
+    agency: Sign-up screen does not link to the notice (s5(1); Rule 3).
+    paste: B
+  F04:
+    founder: Add one line under the phone or email field saying why you need it.
+    pm: Given each input field, then a helper line states its purpose.
+    agency: Purpose not stated where data is collected (s5(1); good practice for clarity).
+    paste: B
+  S01:
+    founder: Name the Digital Personal Data Protection Act, 2023 in your notice.
+    pm: Given the notice, then it names the DPDP Act 2023.
+    agency: Notice does not reference the DPDP Act (hygiene signal).
+  S02:
+    founder: Replace 2011 SPDI or foreign-law references with DPDP wording before 13 May 2027.
+    pm: Given the notice, then legacy SPDI or GDPR-only references are removed or explained.
+    agency: Notice cites only 2011 SPDI Rules or a foreign regulator (hygiene signal).
+  S03:
+    founder: Search your notice for [brackets], other brand names and empty lists; fix them.
+    pm: Given the notice, then no template placeholder or other company name appears.
+    agency: Template leftovers found (hygiene signal).
+  S04:
+    founder: Update the "last updated" date when you publish the new notice.
+    pm: Given the notice, then a last-updated date is shown.
+    agency: Notice predates the Act (hygiene signal).
+  S05:
+    founder: Optional. Mention that users may give or withdraw consent through a registered Consent Manager.
+    pm: Optional backlog item, Consent Manager integration once one fits your users.
+    agency: No mention of Consent Managers (good practice; s6(7)-(9); Rule 4).
+  P01:
+    founder: Before or soon after 13 May 2027, email existing users the new notice (toolkit D).
+    pm: Given users who consented before commencement, then they receive the s5(2) notice and a working withdraw link.
+    agency: Plan to send the new notice to existing users (s5(2)).
+    paste: D
+  P02:
+    founder: List every app and vendor that touches customer data; add DPDP terms to each contract.
+    pm: Given the vendor list, then each processor contract has DPDP terms and an owner.
+    agency: Processor contracts need DPDP terms (s8(1)-(2)); see processor checklist.

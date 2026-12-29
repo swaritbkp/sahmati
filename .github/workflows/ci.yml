@@ -1,0 +1,33 @@
+
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "${{ matrix.python-version }}" }
+      - run: pip install pydantic pyyaml pytest pytest-cov ruff mypy
+      - run: python -m ruff check sahmati eval tests benchmark
+      - run: python -m mypy sahmati --ignore-missing-imports
+      - run: python -m pytest -q --cov=sahmati --cov-fail-under=85
+      - run: python -m eval.run_eval
+  wheel:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Build and install the wheel, then run it outside the repo
+        run: |
+          pip wheel --no-deps -w dist .
+          pip install dist/*.whl
+          cp eval/seeds/N01_quickkart.md "$RUNNER_TEMP/notice.md"
+          cd "$RUNNER_TEMP"
+          sahmati check --text notice.md --for founder | grep -q "Paste-ready"
+          sahmati kit --company Demo --email privacy@demo.example --purposes "Orders*" --out kit
+          sahmati swarm-bench --out bench | grep -q "130 criteria"

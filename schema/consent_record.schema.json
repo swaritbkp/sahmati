@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Sahmati consent record",
+  "description": "One event per consent given, changed or withdrawn. Kept so the business can show what notice was given and what the person agreed to (DPDP Act s6(10)). Not legal advice.",
+  "type": "object",
+  "required": ["record_id", "event", "timestamp_ist", "notice_version", "purposes", "method"],
+  "properties": {
+    "record_id": {"type": "string"},
+    "event": {"enum": ["given", "changed", "withdrawn", "nominee_added", "nominee_removed"]},
+    "timestamp_ist": {"type": "string", "description": "ISO 8601 with +05:30 offset"},
+    "user_ref": {"type": "string", "description": "Your internal user id, never the raw phone or email"},
+    "notice_version": {"type": "string", "description": "Version or hash of the notice shown (s5)"},
+    "notice_language": {"type": "string", "description": "Language the notice was shown in (s5(3))"},
+    "purposes": {"type": "object", "additionalProperties": {"type": "boolean"}, "description": "Purpose id -> on/off; one choice per purpose (s6(1))"},
+    "method": {"enum": ["tick_box", "toggle", "button", "consent_manager"], "description": "Affirmative action used; pre-ticked boxes do not count"},
+    "withdrawal_route": {"type": "string", "description": "Where the person can withdraw as easily as they agreed (s6(4))"},
+    "parent_verification_ref": {"type": ["string", "null"], "description": "For a child: reference to the verification under Rule 10"},
+    "nominee": {"type": ["object", "null"], "properties": {"name": {"type": "string"}, "contact": {"type": "string"}}, "description": "Nominee for death or incapacity (s14)"}
+  },
+  "additionalProperties": false
+}

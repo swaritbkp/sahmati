@@ -1,0 +1,53 @@
+# Sector pack: D2C stores (Shopify-type platform, payment gateway, courier,
+# email/WhatsApp marketing, ad pixels). v1.0.0, 2026-12-23.
+# Switched on with --sector d2c. Same schema as rules/dpdp_rules_v1.yaml.
+# Processor terms checklist drafted with Irys (Workbench Thorough, 23 Dec 2026):
+# see templates/founder_toolkit/I_processor_checklist.md.
+version: 1.0.0
+applies_when: sector == d2c
+rules:
+- id: D01
+  title: Notice names the kinds of vendors that get customer data
+  kind: notice
+  cite: [Act s8(1)-(2), Rule 3]
+  applies_from: 2027-05-13
+  severity: medium
+  tier: practice
+  reader_question: Quote sentences that name the kinds of service providers that receive customer data (store platform, payment gateway, courier, messaging or marketing tools, analytics).
+  pass_when: at least 2 kinds of provider are quoted
+  fix: Add one line per vendor type, e.g. "Our courier receives your name, phone and address to deliver your order."
+  effort: text
+- id: D02
+  title: Marketing over WhatsApp, SMS or email is a separate choice
+  kind: form
+  cite: [Act s6(1), Rule 3(b)]
+  applies_from: 2027-05-13
+  severity: high
+  tier: duty
+  reader_question: Quote the checkout or sign-up text for marketing messages (email, SMS, WhatsApp) and say whether its box is ticked.
+  pass_when: marketing choice is a separate, unticked box
+  fix: In the store's checkout settings, turn off any option that pre-selects marketing sign-up; keep one unticked box per channel.
+  effort: settings
+- id: D03
+  title: No ad pixel fires before the shopper makes a choice
+  kind: runtime
+  cite: [Act s6(1)]
+  applies_from: 2027-05-13
+  severity: medium
+  tier: practice
+  check: page load (no clicks) makes no request to a domain in rules/packs/tracker_domains.txt
+  pass_when: zero ad-pixel requests before any consent action
+  fix: Load ad pixels only after the shopper opts in, or say plainly which legal basis you rely on.
+  effort: settings
+  note: Whether analytics needs consent or fits s7 depends on the purpose; report as practice, never as a legal gap.
+- id: D04
+  title: Card details stay with the payment gateway
+  kind: notice
+  cite: [Act s8(5), Rule 6]
+  applies_from: 2027-05-13
+  severity: low
+  tier: practice
+  reader_question: Quote sentences that say who handles card or UPI details and whether the store stores them.
+  pass_when: a statement about who handles payment credentials is quoted
+  fix: Add "You enter payment details on our payment gateway's screen. We keep only a payment reference and status."
+  effort: text

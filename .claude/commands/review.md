@@ -1,0 +1,1 @@
+Use the reviewer agent on the current diff. Score 0-10 with the SDLC rubric, plus: no invented citations, "not legal advice" present, no real company data, files < 300 lines. Fix until 10/10, then commit and update docs/HANDOFF.md and CHANGELOG.md.
