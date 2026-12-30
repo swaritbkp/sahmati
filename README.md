@@ -9,6 +9,18 @@ Paste a privacy notice, or give a website URL, and Sahmati tells you what India'
 
 **Not legal advice.** Sahmati reads text against a public checklist. It cannot tell you whether you are compliant. Talk to a lawyer before relying on any result.
 
+## Judge Quick-Links & Live Proof
+
+| Deliverable | Link / Verified Result |
+| :--- | :--- |
+| **Live Browser App (Zero Uploads)** | https://swaritbkp.github.io/sahmati/ *(4 tabs: Notice Scan, Sign-Up HTML, Consent Kit, State of DPDP)* |
+| **2:43 Walkthrough Video** | https://youtu.be/_jp5xFFF7Zs *(narrated demo: live UI, CLI, Blackboard MCP, upstream tests)* |
+| **Upstream Stateful Swarms PR** | https://github.com/dl1683/irys-stateful-swarms/pull/71 *(first Indian-law family in `dl1683/irys-stateful-swarms`: 10 synthetic tasks, 130 cited binary criteria, `3/3` pytest)* |
+| **Live `N01-quickkart` Swarm Run** | `gemini-3.5-flash-lite` · `123.8s` · `314,906` tokens · **`13/13` PASS** via `GeminiCaller.complete()` *(upstream bug at `src/scoring.py:295`; Issues disabled on `dl1683/irys-stateful-swarms`)* |
+| **Ch 01 Research Baseline** | *Licensed, Listed, Not Yet Ready* — **81 Indian firms** (zero brands named): **80% (65 of 81)** browsing-as-consent · **7% (6 of 81)** in-product withdrawal · **86% (70 of 81)** pre-consent trackers · banks **0.6/7** vs insurers **2.8/7** (mean **1.1/7**) |
+| **Rules vs. Irys (Table 3.2, n=59)** | Rules missed **9 of 46** buried clauses that Irys caught verbatim · Irys cited primary Gazette/MeitY sources **10/10** vs **0/10** in Gemini |
+| **Test Suite & CI** | **`58 passed`** on `main` + 1-line GitHub Action (`uses: swaritbkp/sahmati@main`) · DPDP enforcement: **13 May 2027** |
+
 **Try it live:** https://swaritbkp.github.io/sahmati/ (in your browser, nothing uploaded) · **Upstream benchmark:** [contrib/irys-stateful-swarms/](contrib/irys-stateful-swarms/)
 
 ![Sahmati checking a synthetic store's notice: 3 of 11 legal duties met, each gap with its quote and a fix](docs/img/notice_check.png)
@@ -39,7 +51,7 @@ See docs/PERSONAS.md. A later idea, not yet tested with users: company secretari
 templates/founder_toolkit/ holds ten texts drafted with Irys (legal AI, Workbench in Thorough mode), each line cited to the Act or Rules: a model notice, sign-up copy (with Hindi), a privacy settings screen, the s5(2) email to existing users, breach notices to users and the Board, a rights-request reply, a 5-step parent check, vendor contract terms and a one-page client report. Replace placeholders and have a lawyer check before use.
 
 ## Try it in a browser
-Open web/index.html (built from the YAML by `make web`; published to GitHub Pages by .github/workflows/pages.yml once the repo is public). It runs entirely in your browser; nothing is uploaded. Four tabs:
+Open web/index.html (built from the YAML by `make web`; live at https://swaritbkp.github.io/sahmati/ via .github/workflows/pages.yml). It runs entirely in your browser; nothing is uploaded. Four tabs:
 1. **Check my notice**: two scores, every gap with the quote or "not found", the fix, and a button that copies a hand-off for a deep review in Irys.
 2. **Check my sign-up page**: paste the page source; it flags ad and analytics tags that load before any choice, and pre-ticked boxes (rules D03, E04).
 3. **Get a consent kit**: a live preview of your privacy choices panel, ready to copy.
