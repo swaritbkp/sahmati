@@ -2,6 +2,7 @@
 """Run one check: rules + reader + verdicts + scores."""
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from .forms import FormView
@@ -42,7 +43,8 @@ def run_check(text: str, form: FormView | None = None, sector: str | None = None
                 findings.append(Finding(r, NA, [], "service says it is not for under-18s"))
                 continue
             f = decide_notice(r, quotes.get(r.id, []), text)
-            bad = [q for q in f.quotes if q not in text]  # hallucination guard: every quote must be in the input
+            norm_text = re.sub(r"\s+", " ", text)
+            bad = [q for q in f.quotes if re.sub(r"\s+", " ", q) not in norm_text]  # hallucination guard
             if bad:
                 raise AssertionError(f"quote not in input for {r.id}")
             findings.append(f)

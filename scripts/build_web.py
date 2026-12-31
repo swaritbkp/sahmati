@@ -48,9 +48,35 @@ def demo_page() -> str:
     """A synthetic notice (QuickKart, a made-up store) served by the site, so a live URL scan names no real company."""
     import html
     src = (ROOT / "eval" / "seeds" / "N01_quickkart.md").read_text(encoding="utf-8")
-    body = "".join(f"<p>{html.escape(ln.lstrip('# '))}</p>" for ln in src.splitlines() if ln.strip())
-    return ("<!DOCTYPE html><html lang=\"en\"><head><meta charset=\"utf-8\"><title>QuickKart privacy policy (synthetic demo)</title></head>"
-            "<body><p><b>Synthetic demo page for Sahmati. QuickKart is not a real company. Not legal advice.</b></p>" + body + "</body></html>")
+    blocks = []
+    for ln in src.splitlines():
+        s = ln.strip()
+        if not s:
+            continue
+        if s.startswith("## "):
+            blocks.append(f"<h2>{html.escape(s[3:])}</h2>")
+        elif s.startswith("# "):
+            blocks.append(f"<h1>{html.escape(s[2:])}</h1>")
+        else:
+            blocks.append(f"<p>{html.escape(s)}</p>")
+    css = (
+        "body{margin:0;background:#fff;color:#14213D;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.6}"
+        ".wrap{max-width:760px;margin:0 auto;padding:24px 16px 48px;border-top:6px solid #E76F00}"
+        ".back{display:inline-block;margin-bottom:14px;color:#14213D;font-weight:600;text-decoration:none}"
+        ".back:hover{text-decoration:underline}"
+        ".banner{background:#F3F1EC;border-left:4px solid #E76F00;padding:10px 14px;border-radius:6px;font-size:14px;margin:12px 0 20px}"
+        "h1{font-size:24px;margin:6px 0 10px}h2{font-size:18px;margin:22px 0 8px}"
+    )
+    return (
+        '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<title>QuickKart privacy policy (synthetic demo)</title>'
+        f'<style>{css}</style></head><body><main class="wrap">'
+        '<a class="back" href="../">← Back to Sahmati live checker</a>'
+        '<div class="banner"><b>Synthetic demo page for Sahmati. QuickKart is not a real company. Not legal advice.</b></div>'
+        + "".join(blocks)
+        + "</main></body></html>"
+    )
 
 
 if __name__ == "__main__":

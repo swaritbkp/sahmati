@@ -49,3 +49,29 @@ def test_irys_handoff_and_blackboard_plan_on_synthetic_notice():
     assert "task" in plan and "entries" in plan and "signals" in plan
     assert json.loads(json.dumps(plan))["entries"]
     assert "not legal advice" in plan["task"].lower()
+
+
+def test_split_unwraps_pdf_line_breaks_and_smart_quotes():
+    wrapped = (
+        "PRIVACY NOTICE\n"
+        "We collect Name, Email, and Device ID. “By using this site, you agree.”\n"
+        "Grievances: — we\nprocess requests in 7 days."
+    )
+    sents = split.sentences(wrapped)
+    assert any("we process requests in 7 days." in s for s in sents)
+    assert any(s.startswith("“By using") for s in sents)
+    res = check.run_check(wrapped)
+    n10 = next(f for f in res.findings if f.rule.id == "N10")
+    assert n10.verdict == "pass"
+
+
+def test_web_build_guards_and_styled_demo():
+    from scripts.build_web import build, demo_page
+    html_out = build()
+    assert "Paste a privacy notice first." in html_out
+    assert "Paste sign-up HTML first." in html_out
+    assert "@iqidis/blackboard-mcp" in html_out
+    demo = demo_page()
+    assert "← Back to Sahmati live checker" in demo
+    assert 'href="../"' in demo
+    assert "<h1>" in demo
