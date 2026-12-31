@@ -1,7 +1,7 @@
 
 # Sahmati: a DPDP readiness checker for Indian apps
 
-[![CI](https://github.com/swaritbkp/sahmati/actions/workflows/ci.yml/badge.svg)](https://github.com/swaritbkp/sahmati/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![Tests: 60 passed](https://img.shields.io/badge/tests-60%20passed-brightgreen.svg)
+[![CI](https://github.com/swaritbkp/sahmati/actions/workflows/ci.yml/badge.svg)](https://github.com/swaritbkp/sahmati/actions/workflows/ci.yml) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue.svg)](LICENSE) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue.svg) ![Tests: 62 passed](https://img.shields.io/badge/tests-62%20passed-brightgreen.svg)
 
 > सहमति (sahmati) = consent. Built on [Irys Stateful Swarms](https://github.com/dl1683/irys-stateful-swarms) for the deep review.
 
@@ -19,7 +19,7 @@ Paste a privacy notice, or give a website URL, and Sahmati tells you what India'
 | **Live `N01-quickkart` Swarm Run** | `gemini-3.5-flash-lite` · `123.8s` · `314,906` tokens · **`13/13` PASS** via `GeminiCaller.complete()` *(upstream bug at `src/scoring.py:295`; Issues disabled on `dl1683/irys-stateful-swarms`)* |
 | **Ch 01 Research Baseline** | *Licensed, Listed, Not Yet Ready* — **81 Indian firms** (zero brands named): **80% (65 of 81)** browsing-as-consent · **7% (6 of 81)** in-product withdrawal · **86% (70 of 81)** pre-consent trackers · banks **0.6/7** vs insurers **2.8/7** (mean **1.1/7**) |
 | **Rules vs. Irys (Table 3.2, n=59)** | Rules missed **9 of 46** buried clauses that Irys caught verbatim · Irys cited primary Gazette/MeitY sources **10/10** vs **0/10** in Gemini |
-| **Test Suite & CI** | **`60 passed`** on `main` + 1-line GitHub Action (`uses: swaritbkp/sahmati@main`) · DPDP enforcement: **13 May 2027** |
+| **Test Suite & CI** | **`62 passed`** on `main` + 1-line GitHub Action (`uses: swaritbkp/sahmati@main`) · DPDP enforcement: **13 May 2027** |
 
 **Try it live:** https://swaritbkp.github.io/sahmati/ (in your browser, nothing uploaded) · **Upstream benchmark:** [contrib/irys-stateful-swarms/](contrib/irys-stateful-swarms/)
 

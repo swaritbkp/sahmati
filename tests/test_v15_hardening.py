@@ -75,3 +75,28 @@ def test_web_build_guards_and_styled_demo():
     assert "← Back to Sahmati live checker" in demo
     assert 'href="../"' in demo
     assert "<h1>" in demo
+
+
+def test_n04_catches_continued_use_and_conditional_deemed_consent():
+    samples = [
+        "Your continued use of our site means you agree to this policy",
+        "If you use our site, you agree",
+        "Continued access to our app constitutes your consent",
+        "If you continue to use our website, you consent",
+    ]
+    for text in samples:
+        res = check.run_check(text)
+        n04 = next(f for f in res.findings if f.rule.id == "N04")
+        assert n04.verdict == "gap", f"Expected N04 gap for: {text}"
+
+
+def test_n04_ignores_negated_and_non_deeming_conditional_clauses():
+    controls = [
+        "If you use our site, you may withdraw consent at any time.",
+        "Your continued use of our site does not mean you agree to optional tracking.",
+        "If you use our site, we ask that you give separate consent before analytics load.",
+    ]
+    for text in controls:
+        res = check.run_check(text)
+        n04 = next(f for f in res.findings if f.rule.id == "N04")
+        assert n04.verdict == "pass", f"Unexpected N04 {n04.verdict} for: {text}"

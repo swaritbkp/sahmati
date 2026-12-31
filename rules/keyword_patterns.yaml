@@ -16,6 +16,9 @@ patterns:
     - '\bby (using|accessing|visiting|continuing to use|browsing|registering|downloading|installing|signing up)\b[^.]{0,150}\b(agree|consent|accept|deemed)'
     - '\bdeemed to (have )?(consent|agree|accept)'
     - '\b(use|usage) of (the|our) (app|site|website|platform|services?) (constitutes|signifies|means) (your )?(consent|acceptance|agreement)'
+    - '\bcontinued\s+(use|usage|access|browsing)(?:\s+(?:of|to)\s+(?:the|our|this)\s+(?:app|site|website|platform|services?))?\s+(?:constitutes|signifies|means|implies|counts as|indicates)\s+(?:that\s+)?(?:you\s+(?:hereby\s+|automatically\s+)?(?:agree|consent|accept)|your\s+(?:consent|acceptance|agreement))\b'
+    - '\b(?:use|usage|access|browsing)\s+(?:of|to)\s+(?:the|our|this)\s+(?:app|site|website|platform|services?)\s+(?:constitutes|signifies|means|implies|counts as|indicates)\s+(?:that\s+)?you\s+(?:hereby\s+|automatically\s+)?(?:agree|consent|accept)\b'
+    - '\bif\s+you\s+(?:use|access|visit|browse|continue\s+to\s+use|continue\s+using)\s+(?:the|our|this)\s+(?:app|site|website|platform|services?),?\s*(?:then\s+)?you\s+(?:hereby\s+|automatically\s+|are\s+deemed\s+to\s+)?(?:agree|consent|accept)\b'
   N05:  # withdrawal route; verdict needs an in-product route
     - '\b(withdraw|revoke)\w*\b[^.]{0,200}'
     - '\b(manage consent|privacy choices|consent settings|toggle|opt[- ]out)\b'
